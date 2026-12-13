@@ -1,0 +1,958 @@
+?Data Structure - Way of organizing and storing data so that it can be accessed and modified efficiently.
+
+Data created during the execution of a program is stored in memory(RAM), in the form of volatile data.
+(Stack stores local variables, function calls, etc. Heap stores dynamic memory allocation, etc.)
+After completion stack memory is automatically deallocated, but heap memory needs to be deallocated manually(which is released only on shut down).
+
+Database - Collection of data stored in a structured format
+Data Warehouse - Collection of data stored in an unstructured format(consisting legacy/old data)
+
+Linear Data Structure - Elements are stored in a sequential manner and are accessed in a linear order.(Arrays, Linked Lists, Stacks, Queues)
+
+Non-Linear Data Structure - Elements are stored in a non-sequential manner and are accessed in a non-linear order.(Trees, Graphs)
+
+Hashing - Technique used to store and retrieve data in an efficient manner.
+
+*Arrays
+major advantage - Random access(in O(1) time)
+major disadvantage - Fixed size(shifting takes O(n) time)
+
+Multidimensional Arrays are stored in a contiguous memory location.
+Ways to store Multidimensional Arrays:
+1. Row Major Order(stored Row by Row)
+2. Column Major Order(stored Column by Column)
+(difference comes in the way elements are stored in memory)
+(most commonly used is Row Major Order. Fortran language uses Column Major Order)
+
+Common Errors in Arrays:
+Out of Bounds Error, Memory Leak Error
+
+*Linked Lists
+major advantage - Dynamic size(changes take O(1) time)
+major disadvantage - Random access is not possible(takes O(n) time)
+
+head - address of the first node
+Node - contains data and a pointer to the next node
+NULL - pointer pointing to nothing(its value is 0)
+
+Operations on Linked Lists:
+Insertion, Deletion, Traversal, Searching, Sorting, Merging
+
+Types of Linked Lists:
+1. Singly Linked List(Traversal is easy, Insertion and Deletion is easy)
+2. Doubly Linked List(Extra space required for previous pointer)
+3. Circular Linked List(Last node points to the first node)
+4. Circular Doubly Linked List(Both first and last node points to each other)
+
+Only tail pointer is required to manage a Circular Linked List and Circular Doubly Linked List.
+Do while loop is used to traverse a Circular Linked List and Circular Doubly Linked List.
+
+Common Errors in Linked Lists:
+Infinite Loop Error, NULL Pointer Error, Memory Leak Error
+
+*Stacks
+major advantage - Last In First Out(LIFO) order
+
+Operations on Stacks:
+Push, Pop, Peek, isEmpty, isFull
+
+Can be implemented using Arrays or Linked Lists
+
+Whenever you have a recursive combinatorial structure involving: Balanced growth & fall, equal left right partitions and constrained sequences while ordering matters, its mostly a combinatorial problem and can be solved using stacks.
+?There are various ways to solve combinatorial problems like using recursion, backtracking, dynamic programming, etc.
+
+Catalan numbers significance:
+    1. Unique Unlabelled Binary Trees with n nodes
+    2. Valid Parentheses sequences with n pairs of Parentheses
+    3. Number of ways a convex polygon with n+2 sides can be split into triangles
+    4. Number of paths in a grid from (0,0) to (n,n) without crossing the diagonal
+    5. Stack Permutations with n elements
+    6. Unique Full Binary Trees with n+1 leaves
+
+Infix, Prefix, Postfix Expressions
+Infix- Raw expression, Prefix- Operator before operands, Postfix- Operator after operands
+Also known as: Polish Notation(Prefix), Reverse Polish Notation(Postfix)
+
+Expression Tree - Binary Tree used to represent expressions
+    Inorder Traversal of Expression Tree gives Infix Expression
+    Preorder Traversal of Expression Tree gives Prefix Expression
+    Postorder Traversal of Expression Tree gives Postfix Expression
+
+Applications of Stacks:
+Function Call Stack, Expression Evaluation, Undo Mechanism, Backtracking, DFS
+
+*Queues
+major advantage - First In First Out(FIFO) Order
+
+Operations on Queues:
+Enqueue(Insertion), Dequeue(Deletion), Front, Rear, isEmpty, isFull
+
+Can be implemented using Arrays or Linked Lists
+
+Types of Queues:
+1. Linear Queue(Overflow and Underflow conditions)
+2. Circular Queue(Front and Rear pointers move in a circular manner)
+3. Priority Queue(Elements are stored based on their priority)
+    1. Min Priority Queue
+    2. Max Priority Queue
+4. Deque(Double Ended Queue), doesn't have any restrictions on insertion and deletion
+    1. Input Restricted Deque
+    2. Output Restricted Deque
+
+Applications of Queues:
+CPU Scheduling, Disk Scheduling, Printer Spooling, Call Center Systems, BFS
+
+*Trees
+Root Node- Topmost node of the tree
+Internal Node- Node with atleast one child
+Leaf Node- Node with no children
+Sibling Nodes- Nodes with the same parent
+
+Depth of a Node- Length of the path from root to that node
+Size of a Node- Total Number of descendants of a node including itself
+Height of a Node - Length of the longest path from that node to a leaf
+
+We start with the root node as level 0.
+
+Binary Tree- Each node has atmost 2 children
+
+Types of structures Binary Trees:
+1. Full Binary Tree- Each node has 0 or 2 children
+2. Complete Binary Tree- All levels are completely filled except possibly the last level. All nodes are as left as possible at the last level (without any gaps)
+3. Perfect Binary Tree- All internal nodes have 2 children and all leaves are at the same level
+
+
+Traversal Techniques:
+1. Preorder(print Root, Left, Right)
+2. Inorder(Left, print Root, Right)
+3. Postorder(Left, Right, print Root)
+4. Level Order(Left to Right, Top to Bottom)
+
+
+Skewed Binary Tree(like a Singly Linked List)
+
+Unique Binary Tree can be formed from Preorder/Postorder and Inorder Traversal, whereas Unique Full Binary Tree can be formed from Preorder and Postorder Traversal.
+
+*Binary Search Tree
+    Binary Search Tree(BST)- Left Subtree nodes < Parent < Right Subtree nodes
+
+    Searching in Binary Search Tree:
+    Best Case- O(1) (Root Node)
+    Average Case- O(log n)
+    Worst Case- O(n) (Skewed Binary Tree)
+
+    Insertion in Binary Search Tree is similar to searching.
+    Inorder Traversal of a BST gives elements in sorted order
+
+    Whereas Making an entire BST takes:
+        O(nlogn) time using Insertion (in case of random input)
+        O(n^2) time using Insertion (in case of sorted input, asc/dec)
+
+        O(n) time using Preorder Traversal (using stack to insert elements) or using range bounds recursively to insert elements.
+        Similiarly, O(n) time using Postorder Traversal (using stack to insert elements) or using range bounds recursively to insert elements.
+
+    Deletion in Binary Search Tree:
+    1. Node has 0 child- Delete the node
+    2. Node has 1 child- Replace the node with its child
+    3. Node has 2 child- Replace the node with its(the node's) inorder successor/predecessor and delete the inorder successor/predecessor
+
+
+*Heaps
+  *Binary Heap
+    Complete Binary Tree with a special property
+    Max Heap- Parent >= Children
+    Min Heap- Parent <= Children
+
+    Operations on Heaps:
+    Insertion, Deletion, Heapify, Build Heap, Heap Sort
+
+    Insertion in Heap:
+    takes O(log n) time - n is the number of elements in the heap
+
+    Deletion in Heap:
+    takes O(log n) time - n is the number of elements in the heap
+
+    Heapify Operation on a single node:
+    takes O(log n) time - n is the number of elements in the heap
+
+    Number of Levels in Heap are of the order logn.
+
+    Build Heap Operation:
+    takes O(n) time - n is the number of elements in the heap
+    (Bottom-up Approach)
+
+    Property of a CBT:
+    Using 1-based indexing, there are leaf nodes from (n/2)+1th node to nth node i.e floor(n/2) internal nodes & ceil(n/2) leaf nodes, which do not require heapify operation.
+    Proof: n - floor(n/2) = ceil(n/2)
+    If n is even, leafnodes = internalnodes, if n is odd, leafnodes > internalnodes by 1.
+
+    Nodes at the bottom levels (leafs or near-leafs) require constant time (O(1)) to heapify.
+    Only nodes closer to the root incur costs that grow with log⁡n.
+    This distribution of costs is why the total heapify cost when building a heap from n elements is O(n).
+
+    So to build a heap- instead of inserting one by one we should apply heapify on the entire array, which makes heap in O(n) time.
+    By applying on the entire array, we avoid the cost of last ceil(n/2) nodes, which are leaf nodes and do not require heapify operation.
+
+    Searching in Heap:
+    takes O(n) time - n is the number of elements in the heap [Avg & Worst Case]
+
+    Heaps should be implemented using Arrays, as heap Operations are easier to perform on Arrays
+    Nodes are accessible using their indices.
+
+    Applications of Heaps:
+    Priority Queues, Dijkstra's Algorithm, Prim's Algorithm, Heap Sort
+
+  *Fibonacci Heap
+    Fibonacci Heap is a collection of trees that are min-heaps, and it allows for more efficient operations than binary heaps.
+    It is a collection of trees that satisfies the min-heap property.
+    Trees in Fibonacci Heap are not necessarily complete or balanced, but they are structured in a way that allows for efficient operations.
+    The roots of all the trees are linked together in a circular doubly linked list called 'root list', and the pointer to the minimum node is maintained
+    A more advanced type of heap that allows for faster decrease-key and delete operations.
+    It doesn't update the structure of the heap after every operation, which allows for amortized time complexity.
+    Beneficial for algorithms that require frequent decrease-key operations, such as Dijkstra's algorithm.
+
+    Merging two Fibonacci heaps is done in O(1) time by simply concatenating the root lists of the two heaps.
+
+    Decrease Key Operation means reducing the value of a node in the heap, which can lead to restructuring of the heap.
+    Delete Operation means removing a node from the heap, which can also lead to restructuring of the heap.
+    Extract-min Operation means removing the minimum node from the heap, which involves restructuring the heap to maintain the min-heap property.
+    Fibonacci Heap allows for efficient decrease-key and delete operations, which are not as efficient in binary heaps.
+
+    Lazy Deletion or Lazy Consolidation is a technique used in Fibonacci Heap where nodes are not immediately removed from the heap, but are marked as deleted and removed later during the extract-min operation.
+
+    Operations on Fibonacci Heap:
+    Insertion, Decrease Key, Delete, Union, Find Minimum
+
+    Applications of Fibonacci Heap:
+    Dijkstra's Algorithm, Prim's Algorithm, etc.
+
+  *Binomial Heap
+    Binomial Heap is a collection of binomial trees that are min-heaps, and it allows for more efficient operations than binary heaps.
+    It is a collection of binomial trees that satisfies the min-heap property.
+    Binomial trees are structured in a way that allows for efficient operations.
+    The roots of all the binomial trees are linked together in a circular doubly linked list called 'root list', and the pointer to the minimum node is maintained.
+
+    Merging two Binomial heaps is done in O(log n) time by merging the root lists of the two heaps and then combining trees of the same order.
+
+    Operations on Binomial Heap:
+    Insertion, Decrease Key, Delete, Union, Find Minimum
+
+    Applications of Binomial Heap:
+    Dijkstra's Algorithm, Prim's Algorithm, etc.
+
+*AVL Trees(Strictly Balanced Tree)
+    Preffered for efficient searching over Binary Search Trees
+    To make searching in BST efficient for worst case scenarios (to prevent O(n) time) we make it an AVL tree to have O(logn) time.
+
+    Self-Balancing Binary Search Tree
+    +1, 0, -1 are the only allowed balance factors
+    Height of the left and right subtree of every node differs by atmost 1
+
+    AVL Search Tree is a BST with an additional property of being balanced
+
+    Operations on AVL Trees:
+    Insertion, Deletion, Rotation
+
+    Insertion in AVL Tree:
+    takes O(log n) time - n is the number of elements in the AVL Tree
+
+    Deletion in AVL Tree:
+    takes O(log n) time - n is the number of elements in the AVL Tree
+
+    Rotations in AVL Tree:
+    Left Rotation, Right Rotation, Left-Right Rotation, Right-Left Rotation
+    (Needs at most 2 rotations to balance the tree per insertion/deletion, 
+    1 for RR/LL or 2 for LR/RL)
+
+    Applications of AVL Trees:
+    Database Indexing, Memory Management, Auto-Completion, etc.
+
+*Red-Black Trees(Roughly Balanced Tree)
+    Preffered for frequent insertions and deletions over AVL Trees to avoid frequent rotations.
+
+    Rules for Red-Black Trees:
+        Self-Balancing Binary Search Tree
+        Every node is colored either Red or Black
+        Root is always Black
+        No two adjacent Red nodes
+        Every path from root to NULL has the same number of Black nodes
+
+    The length of the longest path from root to a leaf is at most twice the length of the shortest path, making it a balanced tree.
+
+    Every AVL tree can be represented as a Red-Black Tree but NOT vice-versa.
+
+    Operations on Red-Black Trees:
+    Insertion, Deletion, Rotation, Recoloring
+
+    Applications of Red-Black Trees:
+    C++ STL, Linux Kernel, etc.
+
+
+?Height of Heap, AVL, Red-Black Trees is O(logn) and not O(n) because they are balanced trees.
+
+*Splay Tree
+    Binary Search Tree
+    Self-Balancing Binary Search Tree
+    Recently accessed nodes are moved to the root
+
+    Operations on Splay Tree:
+    Insertion, Deletion, Searching
+
+    Applications of Splay Tree:
+    Cache Memory, Memory Management, etc.
+
+*N-ary Tree
+    Tree in which a node can have atmost n children
+    
+    Applications of N-ary Tree:
+    File Systems, Organization Structure, etc.
+
+*B Tree
+    Generalised form of Binary Search Tree
+    Max number of elements in a single node = order of B-Tree - 1
+    Every node except the root node should have atleast (order of B-Tree)/2 children
+
+    Searching in a BST takes logn(base 2) but in B-Tree it takes logn(base order of B-Tree).
+
+    Application of B-Tree:
+    DBMS
+
+*B+ Tree
+    B+ Tree is a variant of B-Tree
+    All the data is stored in the leaf nodes
+    Internal nodes are used for indexing
+
+    Application of B+ Tree:
+    File Systems, Database Indexing, etc.
+
+*Trie / Prefix Tree
+    26-ary Tree (for English alphabets) used to store strings, where each node stores a character
+    Root node is empty. Path from root to any 'terminal' node forms a word
+    Words are stored in a lexicographical order
+    Used for efficient searching and prefix matching (saving space while storing & time while searching, given the prefix)
+    ?Preffered than hash tables if we need to store a large number of strings with common prefixes.
+    Used for queries like startsWith(prefix), search(word), insert(word), delete(word), wildcard search, etc.
+    ?Instead of vector<TrieNode*> children, we can use unordered_map<char, TrieNode*> children to save space while searching for a character/data in the Trie.
+    If we have variable no. of children and also need ordering of children, we can use map<char, TrieNode*> children.
+
+    Trie + preorder DFS is better than traditional sort() when we need to sort a large number of strings with common prefixes.
+    sort() complexity is O(n * L * log n), whereas Trie + preorder DFS complexity is O(n * L), where n is the number of strings and L is the avg. length of a string.
+    Both sort() and Trie + preorder DFS have the same space complexity of O(n * L), but the latter uses more space per character in the Trie, making it less space efficient than sort().
+    ?Trie + preorder DFS can be used to answer queries like kth smallest/largest string in O(k * L), efficiently
+
+    Operations on Trie:
+    Insertion, Deletion, Searching, Auto-Completion
+
+    Ideal complexity for Trie operations: O(L), where L is the length of the string being processed.
+
+    *Binary Trie
+        Each node has 2 children (0 and 1)
+        Used to store binary representations of numbers
+        Used for efficient bitwise operations and range queries
+        Height of Binary Trie is 32 (for 32-bit integers), is 64 (for 64-bit integers)
+        Nodes are inserted from the most significant bit (MSB) to the least significant bit (LSB)
+
+        Applications of Binary Trie:
+        Find num which gives Max/Min XOR with x, count of (nums XOR x)  < k, in an array, etc.
+
+    Applications of Trie:
+    Spell Checker, Auto-Completion, IP Routing, etc.
+
+
+*Line Sweep over Sparse Intervals
+    Technique used to solve problems involving intervals or segments (prefix sum on sorted intervals)
+    It involves sweeping a line across the plane and processing events at each point where an interval starts or ends in a ordered map<int,int>.
+    ?Good to use PBDS if we need order statistics too.
+
+    *Ordered Map + Prefix Sum (for static + offline events)
+    Events are sorted by their x-Coordinate / time / start-end points, and the active/valid intervals are maintained in a data structure like a ordered map
+    Events have to be removed from the active map when they are no longer relevant, using mp.erase() to reduce time complexity while processing events.
+    ?Difference array technique using ordered map is used to maintain the active intervals and their counts, which helps in efficiently processing the events.
+    ?Easy to use, as it automatically sorts the keys and maintains the order of events.
+    Critical points: start, end+1
+
+    Searching for events at a particular point can be done using lower_bound() or upper_bound() in the ordered map, which gives O(log n) time complexity for searching.
+    lower_bound() - smallest iterator greater than or equal to the given key, upper_bound() - iterator greater than the given key.
+    If point found, we directly use its prefix sum value, else we use the previous point's prefix sum value.
+    Only supports static events efficiently, not dynamic events.
+
+
+    Segment Tree or Binary Indexed Tree can also be used to maintain the active intervals and their counts, which helps in efficiently processing the events.
+
+    *Segment Tree for Line Sweep(Built on compressed coordinates, incase of dynamic events)
+    Segment Tree is built using unique x-coordinates of the events, and the active intervals are maintained in the segment tree.
+
+    *Binary Indexed Tree for Line Sweep(Built on compressed coordinates, incase of dynamic events)
+        Binary Indexed Tree is built using unique x-coordinates of the events, and the active intervals are maintained in the BIT.
+        Critical points: start, end+1
+        
+    ?If we have 'to store intervals in range 1e9', then we have to use compressed coordinates to reduce the range of coordinates to a smaller range, reducing the size of the segment tree or BIT. {1e9+1, 1e9, 1e9+2} -> {2, 1, 3} using unordered_map<int, int> mp & sorting the original coordinates.
+
+    Advantage over ordered map is that,
+        - get the maximum overlap at any point in time over a range/array, in O(log n) / O(1) (only in segment trees), whereas in ordered map we have to traverse the entire map to get the maximum overlap.
+        - dynamically add/remove events in O(log n) and query things like max overlap or covered length efficiently.
+
+    Applications of Line Sweep:
+    Interval Intersection, Skyline Problem, Overlapping Intervals, etc.
+
+*PBDS(Policy Based Data Structures)
+    It is a C++ STL extension that provides additional data structures like ordered set, ordered map, etc.
+    It allows for efficient searching, insertion, and deletion of elements in O(log n) time.
+    It is used for problems involving range queries, order statistics, and dynamic sets.
+    Special Functions like find_by_order() and order_of_key() are used to get the k-th smallest/largest element and the number of elements strictly less/greater(depends on comparator used) than a given value, respectively.
+    map_type is used in place of null_type in PBDS to use ordered_map.
+    .erase() accepts a number, it deletes the element with that value, if it exists. If the element does not exist, it does nothing.
+    .erase() also accepts iterator as an argument, we can get it by using both order_of_key() and find_by_order() functions.(it deletes that element or the next element if the element is not found or we can check the value *iter before deleting it)
+    All operations are done in O(log n) time
+
+    Operations on PBDS:
+    Insertion, Deletion, Searching, Order Statistics, lower_bound, upper_bound, find_by_order, order_of_key
+
+    Applications of PBDS:
+    Range Queries, Order Statistics, Dynamic Sets, etc.
+
+*Understanding Range Query DS Terminologies
+    online queries - queries are answered as they come in, all are not known beforehand
+    offline queries - all queries are known beforehand, and can be processed in a batch and solved together in less time
+    static modification - no updates are allowed or all updates are done only at the beginning (Mo's Algo, Prefix Sum Array, Sparse Table)
+    dynamic modification - updates are allowed during the processing of queries (Segment Tree, Binary Indexed Tree)
+    ?Usually most offline queries are static, and most online queries are dynamic. So you can remember offline=static and online=dynamic.
+
+*Square Root Decomposition (Advantage: less memory)
+    Technique used to divide an array into blocks of size ceil(sqrt(n)) for efficient range queries and updates
+    New block starts at idx % ceil(sqrt(n))==0, index is mapped to block number using idx / ceil(sqrt(n)), to get start of a block use (idx/ceil(sqrt(n))) * ceil(sqrt(n)).
+    Point Queries and Updates are done in O(1) time, while Range Queries and Updates are done in O(sqrt(n)) time.
+    Point Updates for min/max take O(sqrt(n)) whereas for sum it takes O(1) time.
+
+    Always use ceil(sqrt(n)) as block size, as it is safer and cleaner to use, and it avoids edge cases.
+    ?Handle edge case when L & R are in the same block, by iterating from L to R directly.
+
+    Updates - For each block, maintain lazy value + block value, and update only when required. If lazy !=0, iterate WHOLE block to update arr values & block value.
+
+    This concept can also be used by maintaining a separate sqrt(n) sized buffer array to store updates, and apply all updates when the container is full.
+
+    Operations on Square Root Decomposition:
+    Build, Update, Query
+
+    *Use Cases of Square Root Decomposition:
+        1. Mo's Algorithm: Used to answer complex range queries on static arrays in O((n + q) * sqrt(n)) time
+        2. Heavy Light Nodes: Store Lazy values for heavy nodes, use lazy values of heavy nodes to answer queries of light nodes in O(sqrt(n)) time
+
+    Another sqrt concept: The number of distinct numbers (1=<x<=M) x1, x2, ..., xk, whose sum == M is at most O(sqrt(M))
+
+
+    Applications of Square Root Decomposition:
+    Range Sum Queries, Range Min/Max Queries, etc.
+
+*Mo's Algorithm (for immutable arrays & offline queries) (Intuition feels like brute force all queries but optimally)
+    ?Use case: Any problem where we cant combine answers from sub-ranges in O(1) / O(log n) time (like possible in Sparse Table, Segment Tree, BIT)
+    ?Optimisation of brute force O(n*q) approach to O((n + q)*sqrt(n)) time
+    Offline Query Processing Technique used to answer range queries efficiently in O((n + q) * sqrt(n)) time
+    It sorts the queries first by block number in ascending order and if same, then by the right endpoint of the query in ascending/descending order.
+    Complexiity: O(q*logq + (n + q)*sqrt(n)), n- size of the array, q- number of queries
+    ?n*sqrt(n) - movement of curr_r O(n) in worst case done per block, sqrt(n)*q - movement of curr_l O(sqrt(n)) in worst case per query, q*logq - sorting queries
+    Each query uses its previous query's answer and extends pointers for the next query, and sorting helps in minimizing the movement of pointers.
+    ?Its considered best to arrange right pointers in alternating order for each block, to minimize the movement of curr_r pointer.
+    It is used for answering range queries on static arrays & No preprocessing is required, and it can handle a large number of queries efficiently.
+
+    It uses a two-pointer technique to maintain the current range and answer the queries in O((n + q) * sqrt(n)) time. Splitting queries into sqrt() blocks and Sorting queries helps in minimizing the movement of pointers and answering the queries efficiently.
+    It has to be immutable, to do bulk processing of queries.
+
+    We can also do logn operations while moving the pointers(adding/removing elements), like maintaining a frequency count of elements in the current range, which can be done using a frequency array or a map.
+
+    Results of each query are stored using indices, to return the answers in the order of input queries. We maintain a struct (including leftp, rightp, idx) and sort the queries based on leftp and rightp.
+
+    General Commplexity: O((n/B * n) + (q * B)), where B- block size, n- size of array, q- no. of queries
+    B should be adjusted based on valued of n and q, if q >> n then it is better to choose a smaller block = max(1, n/sqrt(q)) size to reduce the per-query overhead.
+
+    Operations on Mo's Algorithm:
+    Query
+
+    Applications of Mo's Algorithm:
+    Count of distinct elements in a range, Sum of frequencies, XOR where order matters, Most Frequent Element, Number of subarrays with XOR = K, etc.
+
+*Mo's with Updates
+    Extension of Mo's Algorithm to handle point updates along with range queries in O((n + q) * n^(2/3)) time
+    It sorts the queries first by block number of left endpoint in ascending order, if same then by block number of right endpoint in ascending order, and if same then by time of update in ascending order.
+    Complexity: O(q*logq + (n + q)*n^(2/3)), n- size of the array, q- number of queries
+    ?n^(2/3) - movement of curr_r O(n) in worst case done per block, n^(1/3)*q - movement of curr_l O(n^(1/3)) in worst case per query, n^(1/3)*q - movement of curr_time O(n^(1/3)) in worst case per query, q*logq - sorting queries
+    Each query uses its previous query's answer and extends pointers for the next query, and sorting helps in minimizing the movement of pointers.
+    It is used for answering range queries on static arrays with point updates & No preprocessing is required, and it can handle a large number of queries efficiently.
+
+    It uses a three-pointer technique to maintain the current range and the current time of updates, and answer the queries in O((n + q) * n^(2/3)) time. Splitting queries into n^(1/3) blocks and Sorting queries helps in minimizing the movement of pointers and answering the queries efficiently.
+    It has to be immutable, to do bulk processing of queries.
+
+    We can also do logn operations while moving the pointers(adding/removing elements), like maintaining a frequency count of elements in the current range, which can be done using a frequency array or a map.
+
+    Results of each query are stored using indices, to return the answers in the order of input queries. We maintain a struct (including leftp, rightp, timep, idx) and sort the queries based on leftp, rightp and timep.
+
+    General Commplexity: O((n/B1 * n) + (n/B2 * q) + (B1*B2*q)), where B1- block size for left pointer, B2- block size for right pointer, n- size of array, q- no. of queries
+    B1 and B2 should be adjusted based on valued of n and q, if q >> n then it is better to choose a smaller block = max(1, n^(2/3)/sqrt(q)) size to reduce the per-query overhead.
+
+    Operations on Mo's with Updates:
+    Query
+
+    Applications of Mo's with Updates:
+    Count of distinct elements in a range with point updates, Sum of frequencies with point updates, XOR where order matters with point updates, Most Frequent Element with point updates, Number of subarrays with XOR = K with point updates, etc.
+
+*Binary Lifting Technique (to perform ops in O(log n) time)
+    Uses the fact that every number can be represented as a sum of powers of 2
+    
+    Applications of Binary Lifting:
+    Kth Ancestor & Lowest Common Ancestor (LCA) in Trees, Range Queries(for sum, xor, prodMod in Traditional Sparse Table), lower_bound and upper_bound in BIT, etc.
+
+*Tree Queries
+    Trees are acyclic connected graphs with n nodes and n-1 edges
+    Representation in Questions: Adjacency List, Parent Array, Edge List, etc.
+    ?For weighted edges, we can store the weights of the edges in the child node, and perform path queries/updates on the nodes instead of edges.
+    Exclude LCA, when using weighted edges for path queries/updates.
+
+    Techniques to solve Tree Queries - Euler Tour Technique, Heavy Light Decomposition, Centroid Decomposition, etc.
+
+    ?LCA is the most common subproblem in Tree Queries
+    Problems requiring LCA:
+    (Efficiently done using Euler Tour + Sparse Table)
+        Path queries/updates
+        op(u,v) = op(root,u) + op(root,v) - 2*op(root,lca(u,v)) + adjust(lca(u,v))
+        Distance using depth, sum, xor, prod, prodMod using BIT, min, max, gcd using HLD in the path between two nodes
+        Kth node in the path between two nodes
+
+
+*Euler Tour Technique (to flatten a tree into an array)
+    DFS Traversal of the tree to record the entry and exit times of each node
+    We can use any range query data structure like Segment Tree, BIT, Sparse Table, etc. on the flattened array for efficient path queries and updates.
+    We maintain an array to store the Euler Tour of the tree, and two arrays to store the entry and exit times of each node, also a depth array to store the depth of each node.
+
+    Common Combinations, Euler Tour + :
+        Segment Tree - Subtree Queries/Updates
+        BIT - Subtree Queries/Updates
+        Sparse Table - LCA (using depth array), Kth Ancestor (only using parent array)
+        Disjoint Sparse Table - Range Queries (sum, xor, prodMod)
+        Heavy Light Decomposition - Path Queries/Updates
+        Mo's Algorithm - Subtree + Path Queries (offline queries)
+    
+    Types of Euler Tour:
+    a. Node Based
+        0. Only tin[],tout[] times(Indices) (ancestor checking, subtree size, etc.)
+        1. Entry + Exit Timeline + tin[],tout[] times(Indices) (for Subtree Queries/Updates & Path Queries/Updates)
+        2. Only Entry Timeline + tin[],tout[] times(Indices) (for Subtree Queries/Updates)
+        3. Only Exit Timeline + tin[],tout[] times(Indices) (for DP on Trees)
+        4. Full DFS-Visit Timeline(at most 3 occ/node) + Depth + First Occurrence time(Index) (for LCA using Sparse Table)
+    b. Edge Based
+        Each edge is recorded twice, (u->v) and (v->u) (for bridges, articulation points, etc.)
+
+    ?Application Examples(Subtree[mainly] & Path Focused):
+        1. Subtree queries (range queries on Euler array).
+        2. LCA computation via RMQ.
+        3. Path queries (dist, sum).
+        4. Mo’s algorithm on trees (offline path queries and subtree queries).
+        5. Dynamic updates in subtree/path problems.
+        6. Tree structure analysis (isomorphism, hashing).
+
+    Operations on Euler Tour Technique:
+    Build, Update, Query
+
+    Applications of Euler Tour Technique:
+    Subtree Queries, Subtree Updates, etc.
+
+*Heavy Light Decomposition (for Trees)
+    Technique used to decompose a tree into heavy and light edges for efficient path queries and updates
+    Heavy Edge - Edge connecting a node to its child with the largest subtree size
+    Light Edge - Edge connecting a node to its child with a smaller subtree size
+    Any root to leaf path has atmost logn light edges, where n is the number of nodes in the tree.
+    i.e at most logn chain-changes would be there in any root-to-leaf path, worst case is shown by a Perfectly Balanced Binary Tree.
+    The tree is decomposed into chains, where each chain consists of only heavy edges.
+
+    ?For weighted edges, we can store the weights of the edges in the child node, and perform path queries/updates on the nodes instead of edges.
+    Exclude LCA, when using weighted edges for path queries/updates.
+
+    We maintain,
+        an array to store the size of each subtree in subTreeSize[n+1] array,
+        an array to store the parent of each node in parent[n+1] array,
+        an array to store the depth of each node in depth[n+1] array,
+
+        an array to store the head of each chain in chainNo[n+1] array for all nodes (i.e the topmost node of each chain),
+        an array to store the chains(val of every node) in an LT[n+1] array in a linearized manner,
+        an array to store the position/idx of each node in LT[n+1] array in posInLT[n+1] array,
+
+    ?We can use any range query data structure like Segment Tree, BIT, Sparse Table, etc. on the linearized chains (LT[n+1] array) for efficient path queries and updates.
+
+    ?Application Examples(Path Focused):
+        1. Path queries (sum, min, max, XOR, GCD).
+        2. Path updates.
+        3. LCA in O(log N).
+        4. Dynamic queries (updates + queries).
+
+    Complexity of HLD:
+    Building HLD - O(n)
+    Query/Update - O(log^2 n) (using Segment Tree/BIT on LT array)
+    ?O(log^2 n) - O(log n) chain changes in worst case, O(log n) for each chain query/update using Segment Tree/BIT on LT array
+
+    Proof of O(logn) light edges in any root-to-leaf path:
+    A light edge leads to a subtree of size <= 1/2 of the parent subtree. Even if every subtree is exactly 1/2 of the parent subtree everytime, we can have atmost logn light edges in any root-to-leaf path.
+    Lower the no. of chains, lower the chain changes in any root-to-leaf path, better the complexity of path queries/updates.
+
+    Operations on Heavy Light Decomposition:
+    Build, Update, Query
+
+    Applications of Heavy Light Decomposition:
+    Path Queries, Path Updates, LCA, etc.
+
+*Centroid Decomposition (for Trees)
+    Technique used to decompose a tree into centroids for efficient path queries and updates
+    Centroid - Node which when removed, splits the tree into subtrees of size atmost n/2, where n is the number of nodes in the tree. If n is even, there can be at most 2 centroids, we can choose any one.
+    Each centroid connects to other centroids of its subtrees, forming a Centroid Tree.
+    Height of Centroid Tree is O(log n), as every centroid splits the component into smaller components of size atmost n/2.
+    ????IMP: Path between u to v in the original tree MUST consist, the LCA(u,v) from the Centroid Tree. (as LCA was the first node to split them in the original tree)
+    ???So at each level we store the path-"values" from the LCAs to each node x in that component, O(logn * n) paths in total.
+    ??Path-"value" are stored in logn * n sized 2D array, where pathValue[level][x] stores the path-"value" from the centroid at that level to node x in that component. Array will be sparse as we move down the levels.
+    ??We can use these set of nlogn paths (LCA -> x) to answer path queries/updates between any 2 nodes u and v in the original tree, using paths (LCA -> u) and (LCA -> v).
+    LCA is picked from the Centroid Tree, to combine results from paths (LCA -> u) and (LCA -> v) and get result for path (u -> v) in the original tree.
+    
+    It is used for divide and conquer on trees, to solve problems like finding the diameter of a tree, finding the number of paths with a given sum, etc.
+
+    We maintain,
+        an array to store the size of each subtree in subTreeSize[n+1] array,
+        an array to store the parent of each node in parentinCT[n+1] array,
+        an array to store the depth of each node in depthinCT[n+1] array,
+        an array to store whether a node is centroid or not in isCentroid[n+1] array,
+
+    ?Application Examples(Centroid/Nodes Focused):
+        1. Path queries (sum, min, max, XOR, GCD).
+        2. Node based Dynamic queries (updates + queries).
+        3. Counting paths with a given sum.
+        4. Queries involving distances in trees.
+        5. Updates on radius around a node.
+        6. Queries on Paths passing through nodes
+
+    Complexity of Centroid Decomposition:
+    Building Centroid Decomposition - O(n log n)
+    ?O(n log n) - O(n) to find centroid & subtree sizes, O(log n) levels of centroids in the tree
+    Query/Update - O(log^2 n) (using Segment Tree/BIT on each centroid level), or O(log n) (using arrays on each centroid level)
+
+    Operations on Centroid Decomposition:
+    Build, Update, Query
+
+    Applications of Centroid Decomposition:
+    Path Queries, Path Updates, etc.
+
+*Sparse Table (to find RMQ min/max/gcd for immutable arrays)
+    Data Structure used to store sparse data efficiently
+    It is a 2D array where most of the elements are zero or null
+    It is used to store data in a compressed form to save space
+    Usually an upper triangular matrix of n columns and log n + 1 rows, where n is the number of elements in the array.
+
+    Size of table is O(n * log n), where n is the number of elements in the array.
+    Any change in the original array requires rebuilding the Sparse Table, which takes O(n * log n) time.
+
+    It is used for answering range queries on static arrays in O(1 * O(operation used)) or (logn) time.
+    ?We use 2 segments of len 1<<log2(n) from [L...] and [...R] and find min/max/gcd of both segments using precomputed values in the Sparse Table.
+    Basically, we used the highest powof2 to cover the range [L, R] efficiently from both sides, therefore Sparse Table of logn + 1 rows was sufficient to cover all kinds of range queries.
+
+    ?We can also use sparse table to find range queries for XOR, multiplication w/ modulo in O(logn) time. Using non-overlapping segments starting from [L...] reducing the range from k till entire range is covered till R. (binary lifting technique)
+
+    We are efficiently able to use sparse table for specific queries like min/max/gcd/lcm/and/or as they are idempotent operations, meaning overlapping segments do not change the result of the operation.
+    ?Even for these the complexity is O(1 * O(operation used)) like O(logn) for gcd, O(1) for min/max/and/or.
+
+    All log2 values can be precomputed in O(n) time for faster queries.
+
+    Sparse table for binary lifting works fine even if the nodes are not in any particular order.
+
+    Operations on Sparse Table:
+    Build, Query
+
+    Applications of Sparse Table:
+    Range Min/Max Queries, Range GCD/LCM Queries, Range AND/OR queries, Tree Queries, etc.
+
+*Disjoint Sparse Table (Segment Tree + Sparse Table)
+    Mainly useful for associative operations like sum, prodMod, xor, (can also be used for idempotent operations like min, max, gcd, and, or)
+    It is a 2D array where each row has prefix and suffix values for segments of size 2^i, for i from log2(n) to 0, where n is the number of elements in the array.
+    For DST of,
+        sum operation - prefix and suffix sums
+        min/max operation - prefix and suffix mins/maxs
+        gcd/lcm operation - prefix and suffix gcds/lcms
+        and/or/xor operation - prefix and suffix ands/ors/xors
+        prodMod operation - prefix and suffix products with modulo
+    
+    It is used to answer range queries in O(1 * O(merge operation used)) time, where n is the number of elements in the array.
+
+    ?It is a MUST to turn / padd the array size to the next power of 2, to make the resulting tree a Perfect Binary Tree. It helps in perfect calculation of, 'row below LCA' of L and R in the Sparse Table / Perfect Binary Tree.
+
+    The merge operation is done of 2 Segments, one ending at mid [L...mid] and other starting from mid+1 [mid+1...R], on a specific Row.
+    That row we use is log2[L^R], this tells us the highest bit where L and R differ, and we merge the segments [L...mid] and [mid+1...R] on that row.
+    log2[L^R] gives the row below LCA of L and R in the Sparse Table / Perfect Binary Tree.
+
+    Size of table is O(n * log n), where n is the number of elements in the array, changes not allowed.
+
+
+*Sparse Table (to find Kth ancestor of a node / LCA in Trees)
+    Data Structure used to store ancestor data of nodes in a tree efficiently
+    It is a 2D array where each row represents the 2^i-th ancestor of each node
+    It is used to answer LCA queries in O(log n) time, where n is the number of nodes in the tree.
+
+    Size of table is O(n * log n), where n is the number of nodes in the tree.
+    Any change in the tree structure requires rebuilding the Sparse Table, which takes O(n * log n) time.
+
+    Operations on Sparse Table for LCA:
+    Build, Query
+
+    Applications of Sparse Table for LCA:
+    Finding Kth Ancestor of a node, Lowest Common Ancestor in Trees, etc.
+
+*Segment Tree
+    Height Balanced Full Binary Tree (height of the tree is logn)
+    Even in segment tree, the number of nodes is exactly 2n-1, and the array representation should have size 2 * 2^ceil(log2(n)) -1, where n is the number of elements in the array.
+    Tip: 2^ceil(log2(n)) next power of 2, floor(log2(n)) used to find the height of CBT or perfect binary tree.
+
+    First we double it to take size beyond (i.e > than) the next power of 2(to make the resulting seg tree fit all the nodes), and then double it again to take size of the internal nodes.
+    If already a power of 2, then we can just double it once to take size for the internal nodes.
+    For simplicity we reserve the size of the segment tree as 4 * n (for all cases), where n is the number of elements in the array.
+
+    The no. of nodes is always odd, so leaf nodes are n and internal nodes are n-1.
+    Can be seen as a CBT where only the last level is incomplete and nodes can be spreaded at the last level.
+    If no. of elements is power of 2, then it forms a perfect binary tree
+    else it may have empty locations (at last level) in array representation.
+
+    Root node stores the data of the entire array, Each node stores the data of its children / of a segment, Leaf nodes store the elements of the array
+
+    Types of Operations on Segment Tree:
+        Point queries, Range queries, Point Updates & Range Updates,  all can be implemented using a single segment tree with lazy propagation.
+        Also all 3 Types of Fenwick Trees can be implemented using a single segment tree with lazy propagation.
+
+    2D segment tree is used to handle dynamic 2D range queries and updates.
+        It is just Segment Tree(of rows) of Segment Trees(of the row).
+        Space complexity is O(4 * n * 4 * m), Time complexity is O(log n * log m) for queries and updates, where n and m are the dimensions of the 2D array.
+
+    Height of Segment Tree is floor(log2(n)), where n is the number of nodes in the tree.
+    When representing a segment tree as an array with original array size not being a power of two, there can be empty (unused) locations in the array
+
+    ?Lazy Propagation is a technique used in Segment Tree to delay updates to the tree until they are needed, which helps in reducing the time complexity of range updates.
+    ?Range updates can be of type +x in [L,R] or set to x in [L,R], where L and R are the range of indices, done using lazy propagation.
+
+    Operations on Segment Tree:
+    Build, Update, Query, lower_bound, upper_bound
+
+    Applications of Segment Tree:
+    Range Sum Queries, Range Minimum Queries, etc.
+
+*Persistant Segment Tree
+    Variant of Segment Tree that allows us to keep the history of previous versions of the array
+    Each update creates a new version of the segment tree, while the previous versions remain unchanged
+    It is used to answer range queries on previous versions of the array in O(log n) time, where n is the number of elements in the array.
+
+    Size of each version of the segment tree is O(log n), where n is the number of elements in the array.
+    Total size for m versions is O(m * log n), where m is the number of versions and n is the number of elements in the array.
+
+    Operations on Persistent Segment Tree:
+    Build, Update, Query
+
+    Applications of Persistent Segment Tree:
+    Range Queries on previous versions of the array, etc.
+
+*Binary Indexed Tree(Fenwick Tree)
+    1-indexed array that acts like a dynamic prefix sum array, with updates and queries in O(log n) time.
+    Original array should also be 1-indexed, so we add a dummy element at index 0.
+    Supports Associative and invertible operations like sum, xor, prod, prodMod (whatever we can do in prefix sum array)
+    ?In case of products, Count of Zeros in [l,r] has to be handeled using a separate BIT, if z_count>0 => ans=0 else ans= BIT_prod(r) * inv(BIT_prod(l-1))
+    ?Modulo inverse can be found using Fermat's Little Theorem, only if modulo is prime.
+    ?In case of updates, multiply with ((new % p) * modInv(old % p)) % p, if both are non-zero, else if new=0: * modInv(old % p), if old=0: * (new % p), else do nothing also handle z_count in a separate BIT.
+
+    Always initialize BIT with zeros.
+    3 Main use-cases:
+    For Point Updates & Range queries:
+        We also have to maintain the original array to make point updates O(log n) and point queries in O(1) from ori. array and range queries in O(log n) time.
+        Add the diff=new_val-ini_val to make point updates O(log n).
+    For Range Updates & Point queries (difference array technique, single BIT):
+        For static range updates (only at the start), we can simply use prefix sum array to make range updates O(1) and point queries O(1).
+        For dynamic range updates, we can use Binary Indexed Tree(BIT) to make range updates O(log n) and point queries O(log n).
+        ?We treat BIT as the original array and use difference array technique to update the range in O(log n) time for dynamic updates.
+        We use a single BIT, for +x in [L,R] we do point updates +x at L and -x at R+1, then query the BIT for point queries.
+        ! We can't do range updates + range queries using a single BIT, as it requires two BITs.
+    For Range Updates & Range Queries:
+        ?We need 4 log n operations for range updates using 2 BITs, which is O(log n) time.
+        def range_add(l,r,x):
+            add(B1, l, x)
+            add(B1, r+1, -x)
+            add(B2, l, x*(l-1))
+            add(B2, r+1, -x*r)
+
+        def prefix_sum(i):
+            return sum(B1, i)*i -  sum(B2, i)
+
+        def range_sum(l, r):
+            return prefix_sum(r) - prefix_sum(l-1)
+
+        ?We use 2 BITs-
+        One for updating the range [L,R] with x in BIT1 using difference array technique in O(log n) using BIT1,
+        and another for subtracting out [:L-1]*x when L<=i<=R, and subtract ( [:L-1]*x - [:R]*x ) when i>R using BIT2.
+    
+    Range Update & Range Queries can also be used for XOR operation using 2 BITs:
+        BIT_even & BIT_odd, where BIT_even stores XOR contributions of elements at even indices, and BIT_odd stores XOR contributions of elements at odd indices. Prefix XORs are computed by querying both BITs and XOR-ing their results to get the correct range XOR.
+
+    ?Height of Binary Indexed Tree is floor(log2(n)), where n is the number of nodes in the tree.
+    ?We can imagine the inverted tree with root at the bottom and leaf nodes at the top.
+
+    Any index in BIT stores the sum of previous 2^k elements (including itself), where k is the trailing zero bits in the index
+    In other words, each index stores the sum of left subtree elements in the inverted tree representation of BIT.
+
+    Building both BIT and prefix sum array takes O(n) time, while building BIT make a copy of ori. array and just add numbers into the immidiate 'NEXT' parent.
+    If just querying is required, then use prefix sum array as querying takes O(1) time.
+
+    Each takes O(log n) time:
+    For update, we update the value at the index i and keep updating its 'NEXT' parent nodes, NEXT means larger index than i, which is found rightwards, in the inverted tree.
+    For query, we pick the value at the index i and keep adding its 'PREVIOUS' parent nodes, PREVIOUS means smaller index than i, which is found leftwards, in the inverted tree.
+    For point query, simply give ans from original array in O(1) time.
+    For range updates & point queries, we can use a technique called "difference array" to update the range in O(1) time and then build the BIT from the difference array. It takes O(n) time to build the BIT from the difference array (in case of static updates), do 2 point updates +x at L and -x at R+1(in case of dynamic updates).
+    For range updates & range queries, we can use two BITs. It takes O(log n) time for each range update.
+    ! For range assignment operations, use segment tree instead of BIT, as BIT is not suitable for range assignment operations, optimally.
+
+    *Search operations in BIT:
+    ?Instead of logn * logn time(binary search * point query), we can do it in O(log n) time.
+    Naive: For lower_bound and upper_bound operations, we can use binary search on the BIT array to find the largest index where the sum is smaller than or equal to a given value.
+    Binary Search on BIT is done by finding the middpoint wise.
+
+    Optimized(Binary Lifting):
+    nextidx = idx + (1 << i);
+    if(nextidx < n && sum + BIT[nextidx]<target)
+        sum += BIT[nextidx];
+        idx = nextidx;
+    We use idea of powers of 2 to find the lower_bound and upper_bound in BIT by moving initially on perfect square numbers to eventually inside the tree (maintaining a sum for check condition), this searching operation that take O(log n) time.
+    
+    If the question requires 0-based indexing, then we can convert the original array as 1-based indexing by adding a dummy element at index 0, and then use the BIT as 1-based indexing. For queries, add 1 to the index before querying.
+
+    Operations on Binary Indexed Tree:
+    Build, Update, Query, lower_bound(<target), upper_bound (<=target)
+
+
+    *2D Binary Indexed Tree: Used to handle dynamic 2D range queries and updates.
+        2D BIT is a 2D array that acts like a prefix sum array, with updates and queries in O(log n * log m) time, where n and m are the dimensions of the 2D array.
+        Each node stores the sum of a range of elements in the 2D array.
+        Construction of 2D BIT takes O(n * m * log n * log m) time, where n and m are the dimensions of the 2D array.
+
+        If goal is to work on static 2D range queries, then we can use a 2D prefix sum array to make range queries O(1) and point queries O(1).
+
+        rangeSum(x1, y1, x2, y2) = return query(x2, y2) - query(x1 - 1, y2) - query(x2, y1 - 1) + query(x1 - 1, y1 - 1);
+    
+
+    Applications of Binary Indexed Tree:
+    Range Sum/ XOR/ freq. count Queries, etc.
+
+*Suffix Array
+    Array of all suffixes of a string sorted in lexicographical order
+    Each element stores the starting index of the suffix
+
+    Applications of Suffix Array:
+    Pattern Searching, Longest Common Substring, etc.
+
+*Suffix Tree
+    Trie of all suffixes of a string
+    Each node stores the starting index of the suffix
+
+    Applications of Suffix Tree:
+    Pattern Searching, Longest Repeated Substring, etc.
+
+*Treap
+    Binary Search Tree + Heap
+    Each node stores a key and a priority
+    Key follows BST property and Priority follows Heap property
+
+    Operations on Treap:
+    Insertion, Deletion, Rotation
+
+    Applications of Treap:
+    Priority Queues, etc.
+
+*Graphs
+    Collection of nodes(vertices) and edges
+    Edges can be directed or undirected
+
+    Graph Terminologies:
+    Vertex, Edge, Adjacency, Path, Cycle, Degree, Weight, Discovery/Finish Time etc.
+
+    Graph Representation:
+    Adjacency Matrix, Adjacency List, Edge List
+
+    Types of Graphs:
+    1. Directed/Undirected Graph
+    2. Weighted/Unweighted Graph
+    3. Cyclic/Acyclic Graph
+    4. Connected/Disconnected Graph
+    5. Bipartite Graph
+    6. Complete Graph
+    7. Sparse/Dense Graph
+    8. or any combination of the above types
+
+    Bipartite Graph:
+        Graph whose vertices can be divided into two disjoint sets such that no two vertices within the same set are adjacent.
+        Can be colored using 2 colors, where no two adjacent vertices have the same color.
+        eg. Resource Allocation Graph, etc.
+
+    Spanning Tree:
+        Subgraph that includes all the vertices of the original graph and is a tree (connected and acyclic).
+        A spanning tree of a connected graph has exactly n-1 edges, where n is the number of vertices.
+        A disconnected graph can have multiple spanning trees, one for each connected component.
+
+    Complete Graph:
+        A complete graph is a simple undirected graph in which every pair of distinct vertices is connected by a unique edge.
+        A complete graph with n vertices has exactly n(n-1)/2 edges, nC2 edges.
+
+    Difference in Graph & Tree:
+        A tree is a special case of a graph that is connected, acyclic and has n-1 edges for n vertices.
+        A graph can have cycles, multiple edges, and can be disconnected, whereas a tree cannot.
+
+    Difference in DAG & Tree:
+        Any Two nodes in a tree have unique path
+        Nodes in a DAG may have multiple paths connecting them (a non-cyclic dependancy graph and always directed)
+
+
+    Applications of Graphs:
+    Social Networks, Maps, Network Routing, etc.
+
+*Disjoint Set Union(Union-Find)
+    Data Structure that keeps track of a set of elements partitioned into disjoint subsets
+    Each element belongs to exactly one subset
+    Union-Find operations are used to find the root of an element and to union two subsets
+
+    Union-Find operations:
+    Find: Determine which subset a particular element is in
+    Union: Join two subsets into a single subset
+    Path Compression: Optimizes the Find operation by flattening the structure of the tree whenever Find is called
+    Union by Rank: Optimizes the Union operation by attaching the smaller tree under the root of the larger tree
+
+    Applications of Disjoint Set Union:
+    Kruskal's Algorithm, Connected Components, Network Connectivity, etc.
+
+*Hashing
+    Technique used to store and retrieve data in an efficient manner
+
+    Bucket Array- Container used to store data in a hash table (usually the size of the bucket array is a prime number to reduce collisions)
+    Hash Function- Converts data into a unique hash code for each unique key such that minimum collisions occur, it ensures that the same data always generates the same hash code
+    Hash Code- Generated by the hash function for a given data/key, can be -ve or very large, it is usually an integer value
+    Compression Function- Converts the hash code into an index in the bucket array, it ensures that the index is within the bounds of the bucket array size
+
+    Collision- Occurs when two different keys generate the same index in the bucket array
+    Collision resolution techniques are many,
+    Linear Probing: finds next empty slot linearly, cluster formation increases the collisions. (Cluster once formed keeps on increasing rapidly)
+    Quadratic Probing: is like linear probing except it avoids cluster size being increased over time. Sometimes even after space being available, with quadratic probing available space remains unutilized.
+    Double hashing: uses 2 hash functions, one for finding fresh location another for finding a new location after collision. Due to usage of 2 hash functions computational overhead is more.
+
+    Open Hashing/Separate Chaining- Each bucket in the bucket array contains a linked list of elements that hash to the same index, it allows for multiple elements to be stored at the same index.
+    Closed Hashing/Open Addressing- Each bucket in the bucket array contains only one element, and if a collision occurs, the next available index is found using a probing technique (linear, quadratic, double hashing).
+    Load Factor- Ratio of the number of elements in the hash table to the size of the bucket array, it determines how full the hash table is.
+        Load Factor = Number of Elements / Size of Bucket Array
+        A load factor greater than 1 indicates that the hash table is full and needs to be resized, usually it is resized as it reaches 0.7 or 0.75 load factor.
+    Rehashing- Process of resizing the bucket array and rehashing all the elements to new indices using a new hash function, it is done when the load factor exceeds a certain threshold.
+
+    Application of Hashing:
+    Cryptography, DNS, Symbol Table, Rabin-Karp Algorithm, etc.
+
+*Bloom Filter
+    Probabilistic data structure used to test whether an element is a member of a set
+    It can return false positives but never false negatives
+    It uses multiple hash functions to hash the element and sets bits in a bit array
+
+    Operations on Bloom Filter:
+    Insert, Query
+
+    Applications of Bloom Filter:
+    Web Caching, Spell Checking, Database Indexing, etc.
