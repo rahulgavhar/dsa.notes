@@ -1,0 +1,293 @@
+?Algorithm - Efficient Way to solve a problem
+
+Time Complexity - Time taken by an algorithm to run as a function of the length of the input. (How the number of operations required for an algorithm grows as the input size grows)
+Space Complexity - Space taken by an algorithm to run as a function of the length of the input (How the memory required for an algorithm grows as the input size grows)
+
+Big O, Big Theta, Big Omega
+Big O - Upper Bound (at most number of operations)
+Big Theta - Tight Bound (exact rate of growth of number of operations)
+Big Omega - Lower Bound (at least number of operations)
+
+Big O Notations:
+O(1) - Constant Time
+O(log n) - Logarithmic Time
+O(n) - Linear Time
+O(n log n) - Linearithmic Time
+O(n sqrt(n)) - SubQuadratic Time
+O(n^2) - Quadratic Time
+O(n^3) - Cubic Time
+O(2^n) - Exponential Time
+O(n!) - Factorial Time
+
+Avg Case Time Complexity - Average time taken by an algorithm to run for all possible inputs. eg. O((time taken for n cases)/n)
+
+We should always consider the worst case time complexity of an algorithm for boundary Checking. 
+(As it gives the upper bound on the time taken by the algorithm, Big O Notation)
+
+The average case complexity is important because it gives us an understanding of the expected performance of an algorithm for a wide range of typical inputs.
+If the average case is closer to the worst case, that algoritm may not be reliable.
+
+Time complexity of Algorithms:
+1. Linear Search - O(n)
+2. Binary Search - O(log n)
+3. Bubble Sort - O(n^2) [Worst Case], O(n) [Best Case]
+4. Selection Sort - O(n^2) [Worst Case], O(n) [Best Case]
+5. Insertion Sort - O(n^2) [Worst Case], O(n) [Best Case]
+6. Merge Sort - O(n log n)
+7. Quick Sort - O(n^2) [Worst Case], O(n log n) [Best Case & Avg Case]
+8. Tim Sort - O(n log n) [Avg & Worst Case], O(n) [Best Case]
+
+Space complexity of Algorithms:
+1. Linear Search - O(1)
+2. Binary Search - O(1)
+3. Bubble Sort - O(1)
+4. Selection Sort - O(1)
+5. Insertion Sort - O(1)
+6. Merge Sort - O(n)
+7. Quick Sort - O(log n)
+8. Tim Sort - O(n)
+
+Other Sorting Techniques:
+1. Heap Sort - O(n log n)
+2. Counting Sort - O(n+k) [k is the range of input]
+3. Radix Sort - O(nk) [k is the number of digits in the input]
+
+
+Depth of Recursion - Number of recursive calls on the call stack at a given time.
+Depth decides the space complexity of the algorithm. (Use Tail recursion to reduce the depth of recursion)
+No. of Nodes in Recursion Tree decides the time complexity of the algorithm. (Use Memoization to reduce the number of nodes in the recursion tree)
+
+Types of recurrence relations:
+General Cases:
+1. Linear Recurrence Relation - T(n) = c1*​T(n−1) + c2​*T(n−2) + ... + ck​*T(n−k) + f(n)
+eg. Fibonacci Series
+2. Non- linear Recurrence Relation - T(n) = g(T(n-1), T(n-2), ..., n)
+eg. Tower of Hanoi
+3. Homogeneous Recurrence Relation - T(n) = c1*​T(n−1) + c2*​T(n−2) + ... + ck*​T(n−k)
+eg. Merge Sort
+4. Non-Homogeneous Recurrence Relation - T(n) = c1*​T(n−1) + c2*​T(n−2) + ... + ck*​T(n−k) + f(n)
+eg. Quick Sort
+
+Special Cases:
+1. Divide and Conquer Recurrence Relation - T(n) = aT(n/b) + f(n)
+eg. Binary Search
+2. Master Theorem - T(n) = aT(n/b) + f(n)
+eg. Merge Sort, Quick Sort
+3. Catalan Number Recurrence Relation - T(n) = T(0)T(n-1) + T(1)T(n-2) + ... + T(n-1)T(0)
+eg. Unique Binary Search Trees
+
+Space complexity for Algorithms:
+1. Recursive Algorithms - O(n) [Stack Space] (height of the recursion tree, for linear recurrence relation)
+2. Iterative Algorithms - O(1) [Constant Space]
+
+Dynamic Programming - Technique to solve problems by breaking them down into simpler subproblems. (Memoization, Tabulation)
+
+Whenever the iterations have an effect of division or multiplication, time complexity can be O(log n) for the algorithm.
+
+
+*String Algorithms
+  1. Rabin-Karp Algorithm - O(n+m) [Average Case], O(n*m) [Worst Case]
+  2. KMP Algorithm - O(n+m)
+  3. Z Algorithm - O(n+m)
+  4. Manacher's Algorithm - O(n)
+  5. Aho-Corasick Algorithm - O(n+m+z)
+  6. Boyer-Moore Algorithm - O(n/m) [Best Case], O(n*m) [Worst Case]
+  7. Moore's Voting Algorithm - O(n)
+  8. Dutch National Flag Problem - O(n)
+
+  *Rabin-Karp Algorithm - Pattern Searching Algorithm
+    Two formulas to build the prefix hash array:
+      a. hash[i]=S[0]⋅basei+S[1]⋅basei−1+⋯+S[i]⋅base0 (more commonly used), hash[i..j]=(hash[j]−hash[i−1]⋅basej−i+1) % mod , j-i+1 is the length of the substring/window
+      b. hash[i]=S[0]⋅base0+S[1]⋅base1+⋯+S[i]⋅basei, hash[i..j]=(hash[j]−hash[i−1]) * modInverse(basei) % mod
+    ?(a) is easier to compute the hash value of any substring in O(1) and doesn't require modular inverse, but (b) is easier to build the prefix hash array but requires modular inverse to compute the hash value of any substring.
+
+    Two ways to implement (using Formula (a)):
+    1. Using Prefix Hash (Cumulative Hash Method), Extra O(n) Prefix array space
+      It uses hashing to find any one of a set of pattern strings in a text, sliding-window + prefix sum technique.
+      It computes a hash value for the pattern and for substrings of the text, and compares them.
+      Stores the hash values of the text in the form of prefix sum, and compares the hash value of the pattern with the hash values of the substrings(len=m) of the text.
+      Hash values of all the prefixes of the text are stored in a 1-indexed hash array, and the hash value of the pattern is computed separately.
+      if(hash_value(text[i:i+m-1]) == hash_value(pattern)) then check for actual match to avoid false positives.
+      ?Best to solve substring queries, as we can precompute the prefix hash array in O(n) time and then answer each query in O(1) time.
+      ?Also for matching multiple patterns in a text, unordered_map & unordered_set can be used to store multiple patterns using their hash values and all their occurrences can be counted in O(n) time.
+      
+
+    2. Sliding Window Hash (Rolling Hash Method)
+      It uses hashing to find any one of a set of pattern strings in a text, sliding-window technique.
+      It computes a hash value for the pattern and for substrings of the text, and compares them.
+      Computes the hash value of the first window(len=m) of the text, and then iteratively updates the hash value by removing the leading character and adding the trailing character.
+      if(hash_value(text[i:i+m-1]) == hash_value(pattern)) then check for actual match to avoid false positives.
+      ?Best to solve single substring search, as we don't need extra O(n) space for prefix hash array, and we can find the pattern in a single pass of the text in O(n) time.
+
+    Double Hashing to avoid collisions (using two different base and mod values to compute two different hash values for the same string, reducing the probability of collisions)
+
+    Time Complexity: O(n + m) [n is the length of the text, m is the length of the pattern], O(n*m) [Worst Case]
+    Space Complexity: O(n) [for storing the prefix hash array] or O(1) [for sliding window hash]
+
+
+  *KMP Algorithm - Pattern Searching Algorithm
+    It uses a prefix function to avoid unnecessary comparisons.
+    We try to skip as longer prefix as possible while searching for the pattern in the text. (prefix=suffix and suffix has already been matched)
+    The LPS stores the length of the longest proper prefix which is also a suffix for each prefix of the pattern, in O(m) time.
+
+    ?While building both the LPS array and while searching in text, we skip unnecessary comparisons i.e skip matching the prefix which has already been matched(the suffix).
+    ?While building LPS array (after mismatch) we do j=LPS[j-1], to avoid unnecessary comparisons, and also while searching in text we do j=LPS[j-1], it is just moving j to the next character of the longest-matching-prefix ie. LPS[j-1] in the currently matched string. [j-pointer for pattern, i-pointer for text]
+    ?Basically, we skip matching the prefix, which we know is there as the suffix.
+    ?We take proper prefixes while building LPS, as after a mismatch we have to pick the LPS which is present inside the currently matched prefix. If we dont take proper prefixes, we may end up taking the same 'currently matched prefix' again, which will lead to TLE. (eg. "aaa" would have LPS=3, whereas it should be 2 if we take proper prefixes)
+
+    Its a DP like algorithm that preprocesses the LPS from 0 to k-1 (0<=k<m), and we use it to skip unnecessary comparisons also while building LPS array itself.
+    Time Complexity: O(n + m) [n is the length of the text, m is the length of the pattern]
+    Space Complexity: O(m) [for storing the prefix function]
+
+
+  *Z Algorithm - Pattern Searching Algorithm
+    It computes the Z-array for the pattern, using which we can find occurrences of the pattern in the text.
+    We place the pattern and text together with a special character in between, and compute the Z-array for the pattern and Z values for the text.
+    The Z-array skips unnecessary comparisons by maintaining a window [L, R] which matches the prefix of the string.
+    If the current index i is within the window [L, R], we can use the previously computed Z-values to avoid unnecessary comparisons, if outside the window, we perform explicit comparisons.
+    Time Complexity: O(n + m) [n is the length of the text, m is the length of the pattern]
+    Space Complexity: O(m) [for storing the Z-array only for the pattern]
+
+  *Manacher's Algorithm - Longest Palindromic Substring
+    It finds the longest palindromic substring in linear time.
+    Avoids comparing palindromes lying strictly inside the right boundary of the largest palindrome found so far, by using mirrored palindrome in the left side.
+    It uses a transformed string with separators to handle even-length palindromes uniformly.
+    Time Complexity: O(n)
+    Space Complexity: O(n)
+
+    ?Z Algorithm and Manacher's Algorithm both use the concept of maintaining a window [L, R] to skip unnecessary comparisons using previously computed values.
+
+  *Aho-Corasick Algorithm - Multi-pattern String Matching
+    It builds a trie of multiple patterns and uses a failure function to efficiently search for all patterns in a text.
+    Time Complexity: O(n + m + z) [n is the length of the text, m is the total length of all patterns, z is the number of matches]
+    O(z) - is the time taken to report all the matches found in the text, following the output links.
+    Space Complexity: O(m) [for storing the trie and failure function]
+
+  *Boyer-Moore Algorithm - Pattern Searching Algorithm
+    It uses a bad character heuristic and a good suffix heuristic to skip sections of the text, making it efficient for large alphabets.
+    Works effectively on less repeating text, variety of alphabets and large pattern.
+    Best skip from badCharacter & goodSuffix is taken to shift the pattern.
+    Time Complexity: O(n/m) [Best Case], O(n*m) [Worst Case]
+
+  *Moore's Voting Algorithm - Majority Element
+    It finds the majority element (element that appears more than n/2 times) in an array in linear time and constant space.
+    It maintains a count and a candidate element, and updates them as it iterates through the array.
+    Time Complexity: O(n)
+    Space Complexity: O(1)
+
+  *Dutch National Flag Problem - Sorting Problem
+    It is a problem of sorting an array of 0s, 1s, and 2s in linear time.
+    It uses three pointers to partition the array into three sections.
+    Time Complexity: O(n)
+    Space Complexity: O(1)
+
+
+*Graph Algorithms
+
+Traversal Algorithms:
+Depth First (Visiting deeper nodes before visiting neighbors, exploring as far as possible along each branch)
+  Application of DFS:
+  Kosaraju Algorithm, Topological Sorting(for DAG), etc.
+
+Breadth First (Exploring each node levelwise, visiting all neighbors before going deeper)
+  Application of BFS:
+  Shortest Path in Unweighted Graph, Connected Components, etc.
+
+Cycle Detection:
+  Using DFS (for directed and undirected graphs)
+      for directed use dfsopen to check if node is actively present in the current dfs path
+      for undirected use visited array to check if node is already visited, restrict visiting parent node
+  Using BFS (for directed and undirected graphs)
+      for directed perform BFS from node whose indegree is 0(reduce indegrees as we traverse), if no. of nodes visited < total nodes, then cycle exists
+      for undirected if any node is visited and not a parent node, then cycle exists
+
+DAGs can be said as non-cyclic dependancy graphs.
+
+Topological Sorting:
+  Linear ordering of vertices such that for every directed edge u -> v, vertex u comes before vertex v in the ordering.
+  Helps in Scheduling tasks based on dependencies.
+  Only possible for Directed Acyclic Graphs (DAGs).
+  Can be done using DFS or Kahn's Algorithm (using indegrees).
+  Cyclic graphs cannot have a valid topological sorting. (idea used to detect cycles in directed graphs using BFS)
+  BFS can be used to find topological sorting of nodes not a part of any cycle, by reducing indegrees of nodes and adding them to the queue when indegree becomes 0.
+  All the nodes which are a part of the cycle will be excluded from the topological sorting(using BFS).
+
+  If done using DFS, nodes are pushed in vector from bottom to top(bottom-up approach), maintaining the order of processing, and then reversed to get the topological sorting.
+  Can also be done in top-down approach using DFS.
+  If done using Kahn's Algorithm(BFS), nodes are added to the result vector when their indegree becomes 0(top-down approach), and then the result vector is returned as the topological sorting.
+  ?Both traversals starts from/including all the nodes with indegree 0, to avoid leaving out any nodes that are not reachable from the starting node.
+
+*Shortest Path Algorithms:
+  ?No shortest path exists for negative weight cycles and no longest path exists for positive weight cycles.
+
+  0. Breadth First Search (for all types of unweighted graphs)
+      Finds the shortest path from a source vertex to all other vertices in an unweighted graph.
+      Uses a queue to explore the vertices level by level.
+      To print path, we can maintain a parent array to keep track of the previous vertex for each vertex, and then backtrack from the target vertex to the source vertex.
+      For shortest path from source to all vertices, we can maintain a distance array to keep track of the shortest distance from the source vertex to each vertex, also push -1 to update the next level.
+      Complexity: O(V + E), where V is the number of vertices and E is the number of edges.
+
+  1. Dijkstra's Algorithm (for weighted graphs with non-negative weights)
+      Finds the shortest path from a source vertex to all other vertices in a weighted graph.
+      Uses a priority queue to explore the vertex with the minimum distance first.
+      Complexity: O((V + E) * log V)
+
+  2. Bellman-Ford Algorithm (for weighted graphs with negative weights)
+      Finds the shortest path from a source vertex to all other vertices in a weighted graph, even with negative weights.
+      Can also detect negative weight cycles.
+      Iteratively relaxes all edges V-1 times, where V is the number of vertices.
+      Complexity: O(V * E)
+
+  3. Floyd-Warshall Algorithm (for all pairs shortest path)
+      Finds the shortest path between all pairs of vertices in a weighted graph.
+      Uses dynamic programming to iteratively update the shortest paths.
+      Complexity: O(V^3), where V is the number of vertices.
+
+  4. Johnson's Algorithm (for all pairs shortest path in sparse graphs)
+      Finds the shortest path between all pairs of vertices in a sparse weighted graph.
+      Uses Dijkstra's algorithm after re-weighting the edges using Bellman-Ford algorithm.
+      Complexity: O(V * E + V^2 * log V)
+
+  5. A* Search Algorithm (for pathfinding in graphs)
+      Finds the shortest path from a source vertex to a target vertex in a weighted graph.
+      Uses a heuristic function to guide the search towards the target vertex.
+      Complexity: O(E), where E is the number of edges, but can vary based on the heuristic used.
+
+  6. Bidirectional Search (for shortest path in unweighted graphs)
+      Searches from both the source and target vertices simultaneously to find the shortest path.
+      Uses two queues to explore the vertices from both ends.
+      Complexity: O(V + E)
+
+  7. Directed Acyclic Shortest/Longest Path (for directed acyclic graphs)
+      Finds the shortest path from a source vertex to all other vertices in a directed acyclic graph (DAG).
+      Finds longest path in a DAG by negating the weights and applying the same algorithm, and then negating the smallest path found.
+      ?Negative weights work because there are no cycles to create negative weight cycles.
+      Uses topological sorting to process the vertices in order, to guarantee that when we reach a node v, we’ve already considered all the shortest paths to v from nodes that could influence it. (As negative weights are allowed, we have to process nodes in topological order and Dijkstra fails for negative weights)
+      It is DP approach, as all the dependencies(nodes occuring before - subproblems) of a node are to be processed before processing the node itself.
+      Complexity: O(V + E)
+
+  8. Dial's Algorithm (for graphs with small integer weights)
+      A variant of Dijkstra's algorithm that uses a bucket-based priority queue to efficiently handle graphs with small integer weights.
+      Complexity: O(V + E + W), where W is the maximum weight of the edges.
+
+*Minimum Spanning Tree Algorithms:
+  1. Prim's Algorithm (for connected weighted undirected graphs)
+      Finds a minimum spanning tree for a connected weighted graph.
+      Starts from a source vertex and grows the tree by adding the minimum weight edge that connects a vertex in the tree to a vertex outside the tree.
+      Uses a priority queue to efficiently find the minimum weight edge.
+      Complexity: O((V + E) * log V)
+
+  2. Kruskal's Algorithm (for connected weighted undirected graphs)
+      Finds a minimum spanning tree for a connected weighted graph.
+      Sorts all edges in non-decreasing order of their weights and adds them to the tree if they do not form a cycle.
+      Uses Disjoint Set Union (Union-Find) to efficiently check for cycles.
+      Complexity: O(E * log E + E * α(V)), where E is the number of edges, V is the number of vertices, and α is the inverse Ackermann function.
+
+*Bridge-Finding Algorithms:
+  Tarjan's Algorithm (for finding bridges in undirected graphs)
+      Finds all the bridges (edges whose removal disconnects the graph) in an undirected graph.
+      Uses DFS to explore the graph and keeps track of discovery and low values to identify bridges.
+      Complexity: O(V + E)
+  Articulation Points:
+      Vertices whose removal disconnects the graph are called articulation points.
+      Tarjan's algorithm can also be used to find articulation points in a similar manner as finding bridges.
