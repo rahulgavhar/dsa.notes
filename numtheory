@@ -1,0 +1,118 @@
+*Pigeonhole Principle
+If n items are put into m containers, where n>m, then at least one container must contain more than one item.
+
+*AP/GP
+nth term of A.P - a+(n-1)d
+Sum of A.P formula - n/2*[2a + (n-1)d] or n*((a+l)/2), where l=a+(n-1)d
+(for 1 to n) - n*((1+n)/2)
+
+nth term of G.P - a*r^(n-1)
+Sum of G.P formula - a(r^n - 1)/(r - 1),r>1; a(1 - r^n)/(1 - r),r<1
+(infinite series) - a/(1-r)
+
+*Other Series
+Sum of 1/2+1/4+1/8+... = 1
+Sum of squares of first n natural numbers - n*(n+1)*(2n+1)/6
+Sum of cubes of first n natural numbers - (n*(n+1)/2)^2
+
+int MOD = 1e9+7; because 10^9+7 is a prime number and is used to avoid overflow in intermediate calculations.
+
+Every Number has
+    floor(log2(n))+1 bits in binary representation (O(1) complexity).
+    floor(log10(n))+1 digits in decimal representation. (O(1) complexity).
+    use __builtin_popcountll(n) to count number of set bits in n. (O(1) complexity)
+    all are hardware Optimized functions.
+
+    sqrt() and pow() have O(log(n)) complexity.
+
+*Mean Median Mode
+Mode=3*Median-2*Mean
+
+
+*Prime Number
+?For primality check, factors of n, prime factors of n, primes till n, we need to iterate till sqrt(n) only.
+
+Every prime number > 3 can be written in the form of 6k+1 or 6k-1
+Every 6k+1/6k-1 is either prime or product of primes
+Square of every prime number > 3, (P^2)-1 is divisible by 24
+2 and 3 are the only consecutive prime numbers.
+Every number has even number of factors, except perfect squares.
+Prime factorization of a number is unique.
+
+?For multiple queries, precomputation can be done to optimise time.
+?Counter Questioning can help find an optimised approach.(Reverse Engineering)
+
+*Take prime factors of a number
+O(sqrt(n) + log(n))- Dividing n continously by all numbers, if divisible, from 2 to sqrt(n). If at the end n>1 && n>sqrt(orig_num), then n is a prime number and a factor of original number. (Elementary way)
+*Prime Factorization for multiple queries
+O(n*log(log(n)) + (Q * log2(n)))-  Precompute 'smallest prime factor' for all numbers till max_n(maximum query value) using Sieve of Eratosthenes, then for each query n, divide n by smallest prime factors continously till n reaches 1. (Optimized way)
+Not necessary to store smallest prime factor, any prime factor can be stored of numbers.(smallest/largest prime factor is stored to get ascending/descending order of prime factors)
+
+*Sieve of Eratosthenes
+O(n*log(log(n)))- Mark all multiples of numbers from 2 to sqrt(n) as non-prime. (Optimized way)
+*Segmented Sieve
+O(sqrt(r)*log(log(r)) + (r-l+1)*log(log(r)))- Mark all multiples of primes from 2 to sqrt(r) as non-prime in the range l to r.
+Store all primes till sqrt(r) in a separate array to optimise time.
+First multiple of prime after l is max(prime*prime, ((l+prime-1)/prime)*prime)
+Corner case: l=0 or l=1, then mark 0 and 1 as non-prime.
+*Linear Sieve
+The key idea of the linear sieve is to ensure that every composite number is marked only once using its smallest prime factor.
+As every number has a unique prime factorization— 
+    we ensure that each composite number is marked exactly once, by only using its smallest prime factor and the 'remaining composite part'.
+This 'remaining composite part' number was marked composite the same way, previously.
+
+
+
+*Fast Exponentiation
+O(log(n))- To calculate a^n, where n is a non-negative integer.
+2 ways:
+1. Iterative using bits of n - Multiply a to result if ith bit of n is set.
+2. Recursive - Recursively calculate a^(n/2), and multiply it with itself. If n is odd, multiply it with a.
+
+*Modular Exponentiation
+O(log(n))- To calculate (a^n)%m, where n is a non-negative integer.
+
+*Modulo Arithmetic
+(a+b)%m=(a%m+b%m)%m
+(a-b)%m=(a%m-b%m+m)%m
+(a*b)%m=(a%m*b%m)%m
+(a/b)%m=(a%m*modInverse(b,m))%m
+modInverse(b,m)=(b^(m-2))%m
+
+*Fermat's Little Theorem
+If p is a prime number, then for any integer a, the number a^p - a is an integer multiple of p.
+a^(p-1) = 1 (mod p)
+a^(p-2) = modInverse(a,p) (mod p)
+
+*Digital Root
+It is the recursive sum of all the digits in a number.
+Digital Root of a number = 1 + ((n-1)%9)
+Digital root of fibonacci series is periodic with a period of 24, starting from 1.
+
+*Linear Diophantine Equation
+ax+by=c, where a, b, c are given integers and x, y are unknown integers.
+
+*Extended Euclidean Algorithm
+ax+by=gcd(a,b), where a, b are given integers and x, y are unknown integers.
+If a and b are coprime, then x is the modular multiplicative inverse of a modulo b and y is the modular multiplicative inverse of b modulo a.
+
+*Greatest Common Divisor or Highest Common Factor
+Time Complexity of Elementary way of finding GCD is O(sqrt(n)+sqrt(m)), where n and m are the numbers whose GCD is to be found.
+Time Complexity of Euclidean Algorithm is O(log(min(n, m))), where n and m are the numbers whose GCD is to be found.
+(to the base of Golden Ratio)
+
+Remainders' value can atmax be min(a,b)/2, so atmost log2(min(a,b)) steps are required to reach 1.
+
+CoPrime Numbers have GCD=1. (eg 9 and 16 are coprime)
+Euclidean Algorithm - gcd(a,b)=gcd(b,a%b), gcd(a,0)=a
+*Relation between GCD and LCM
+lcm(a,b)=a*b/gcd(a,b)
+
+*Binet's Formula
+Nth Fibonacci Number also an order of Golden Ratio.
+
+*Relation between Fibonacci Numbers and GCD
+If gcd(a,b) takes n steps to reach 1, then a>=F(n+2) and b>=F(n+1)
+
+*Euler's Totient Function
+O(sqrt(n))- Number of integers from 1 to n, which are coprime to n.
