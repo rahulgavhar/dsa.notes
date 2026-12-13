@@ -1,0 +1,82 @@
+*BuiltIn functions
+gcd(a,b) - gives gcd of a and b
+    Time Complexity- O(log(min(a,b)))
+lcm(a,b) - gives lcm of a and b
+    Time Complexity- O(log(min(a,b)))
+__builtin_popcountll(n) - gives number of set bits in n
+    Time Complexity- O(1)
+1<<log2(n) & 1<<ceil(log2(n)) - gives prev power of 2 and next power of 2 of n
+    Time Complexity- O(1)
+pow(a,b) - gives a^b , use round(pow(a,b)) for integer
+    Time Complexity- O(log(b))
+sqrt(a) - gives square root of a
+    Time Complexity- O(log(a))
+log(a) - gives log base e of a
+    Time Complexity- O(1)
+min({a,b,c}) - gives minimum of a,b,c / max({a,b,c}) - gives maximum of a,b,c , swap(a,b) - swaps a and b
+    Time Complexity- O(1) , O(n)-for array
+toupper(a) - converts a char to uppercase / tolower(a) - converts a char to lowercase
+    Time Complexity- O(1)
+floor(a) - gives floor of a / ceil(a) - gives ceil of a
+    Time Complexity- O(1)
+reverse(a.begin(), a.end()) - reverses the array a , rotate(a.begin(), a.begin()+k, a.end()) - rotates array a by k, next_permutation(a.begin(), a.end()) - gives next permutation of array a, prev_permutation(a.begin(), a.end()) - gives previous permutation of array a
+    Time Complexity- O(n)
+
+*Number tricks
+n&1 - tells if last bit is 1 or 0 i.e odd/even
+n&(n-1) - removes last set bit (useful in Fenwick Tree)
+n&(-n) - gives last set bit
+n&(n-1)==0 or n&(-n)==n - tells if n is power of 2 (for n>0)
+n&((1<<k)-1) - n mod 2^k
+n|(1<<i) , n&(~(1<<i)) , n^(1<<i) , (n>>i)&1 - set ith bit, clear ith bit, toggle ith bit, check if ith bit is set
+n=a^b^n - toggle n between a and b
+
+((n+i)/i)*i - next multiple of i after n
+((n-1+i)/i)*i - next multiple of i after n, including n (useful in segmented sieve)
+(n/i)*i - previous multiple of i before n, including n
+((n-1)/i)*i - previous multiple of i before n
+
+1 + ((n-1)%9) - digital root of n
+
+*Uses of Bit Manipulation
+AND operation gives result 'less than or equal to' the smallest number
+OR operation gives result 'greater than or equal to' the largest number
+XOR operation used to flip bits
+Shift operators to create masks, divide/multiply by 2 (k times)
+Use of masks to set ith bit, to clear ith bit, to toggle ith bit, to check if ith bit is set
+
+
+Find patterns, and best use of operators - to get optimized solution
+INT32_MAX, INT32_MIN - 2^31-1, -2^31 (limits of int), as 0 is also included in positive numbers
+INT64_MAX, INT64_MIN - 2^63-1, -2^63 (limits of long long)
+__int128_t - for 128 bit integers
+
+Floating Point Error takes place due representation of float numbers in binary form. Use round() to avoid it.
+Use setprecision() to set precision of floating point numbers
+
+*XOR significance:
+1. Swapping- x^=y; y^=x; x^=y;
+2. Find exactly one odd occuring num(all others have even occurences) - XOR of all numbers
+3. Find exactly two odd occuring num in array(all others have even occurences) - XOR of all numbers(xor_res), then divide into two groups based on (arr[i] & (xor_res & (-xor_res))), and XOR elements of both groups separately
+4. Find exactly one missing number in array[x...y] - (XOR of all numbers x^...^y) ^ (XOR of all numbers in array[x,...,y])
+
+*STL Tricks
+Use std::unordered_map for frequency counting, as it is faster than std::map
+    Maps help in storing connection/relationship between two entities in the form of key-value pairs
+Use std::unordered_set for checking if element is present in set, as it is faster than std::set
+
+Understanding patterns and using space can help in reducing time complexity.
+
+
+*Precautions:
+1. Integer Overflow/Improper Typecasting
+2. getline() after cin>> - to avoid buffer issues
+3. Floating Point Precision
+4. Use stl functions frequently & efficiently
+5. Proper use of break/continue/return to avoid infinite loops or recursion
+6. Use of strings for very large numbers
+7. Max Limit of Array size in stack(local) - 1e5, in Data Segment(global) - 1e7
+8. Pass by reference in functions to avoid copying/unexpected results
+9. Understanding the problem statement and constraints properly (what is asked)
+10. not to name function starting with '__' & variable ending with '_t' as they are reserved for system
+
